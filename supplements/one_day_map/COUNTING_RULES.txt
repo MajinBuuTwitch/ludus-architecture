@@ -1,0 +1,22 @@
+COUNTING RULES for METHODOLOGY_ONE_DAY_MAP_r2 (re-derived by one_day_map_counts.py)
+
+Window: 2026-12-02 12:00Z to 2026-12-03 12:00Z, end exclusive. A number is given only where a log line or a dated file exists;
+otherwise the cell says "unknown". Nothing is imputed, and nothing is summed across projects.
+
+R1 Receipt logs with a timestamp and a status field (the Hostile Takeover RECEIPTS_*.txt files; the physics INSPECTOR_RECEIPTS.txt):
+   lines in the window are counted by status. WAKE or START = a wake; TAKEN = a task picked up; DONE or FINISH = a step finished.
+R2 Code's physics STATUS_LOG.txt: lines in the window are counted by their writer field. The dispatcher's automatic 3-minute line
+   is counted apart from lines Code wrote for an event.
+R3 Files whose names carry a time (thread entries NNN_SEAT_YYYY-MM-DD_HHMM, in UTC; Hostile Takeover NNNN_SEAT_..._HHMM_EST, in
+   UTC-5): counted by the seat and the time in the name.
+R4 Files whose names carry no time (planner pushes, Code reports, notes between Doctore and the Codex Inspector, the Hostile
+   Takeover Inspector's files, the Wicked Wyoming handoff files): counted by the file's modification time. A file edited after it
+   was posted carries the later time. Operating-system bookkeeping files (desktop.ini and the like) are not counted.
+R5 Pushes or tasks received: a file addressed to the seat in the window, a TAKEN receipt, or the planner entry that the seat's own
+   entry names in "Replying to".
+R6 Flows (who sent to whom) are traced only where a file names its sender and receiver, or a receipt names the file it read.
+R7 Git commits in the window are counted by author name; where every commit carries the same name, the commits are not
+   attributable by seat and are reported as such.
+
+Re-running: counts made by file time (R4) change if a file is edited after the window. expected_output_2026-12-03.json is the
+script's output as run on 2026-12-03 at about 16:30 UTC, which matches every number in METHODOLOGY_ONE_DAY_MAP_r2.

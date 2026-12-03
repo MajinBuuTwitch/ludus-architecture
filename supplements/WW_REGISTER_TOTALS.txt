@@ -1,0 +1,67 @@
+WICKED WYOMING ERROR REGISTERS: TOTALS (from METHODOLOGY_INPUTS_INDEX_r1, counts only; the per-row registers stay private)
+Each register is shown on its own; registers are not summed.
+
+INSPECTOR REPORT, Register A (138 rows) and Register B (210 rows):
+  ERROR LEDGER (section 5) has two registers.
+  Register A: header "ID | Date | What went wrong | Maker / family | Stage | Catcher | Cost or consequence | Source"; 138 rows (A001..A138).
+    Maker, as the file states: not recorded (original author) = 62; Neon (Google) = 36; Fable (Anthropic) = 18; Argon (Google) = 5; Carbon (Google) = 4; Code (Anthropic) = 3; Inspector (OpenAI) = 3; Astra (OpenAI) = 2; not recorded = 2; census/Argon (Google interpretation; tool author not recorded) = 1; earlier Wave11-R2 builder (model not recorded) = 1; helpers (individual/model not recorded) = 1 (sum 138)
+    Maker, from the rows: SAME
+    Catcher, as the file states: Neon (Google) = 14; Inspector (OpenAI, other family) = 12; Gregory / Neon (Google) = 10; Gregory (human) = 8; QA (individual not recorded) = 7; Inspector visual; Neon source (OpenAI/Google) = 6; Neon (same seat) visual review = 6; independent code review (family not recorded) = 6; test / measurement = 6; Astra (OpenAI, other family) = 5; Astra (OpenAI) = 4; Inspector (OpenAI) = 4; Carbon (Google) = 3; Neon (same seat) / visual review = 3; Code (Anthropic) = 2; Code profiling (Anthropic) = 2; Fable (Anthropic) = 2; Fable (same seat) = 2; Fable (same seat) 19-min recording = 2; Fable (same seat) timeline audit = 2; Neon (same seat) = 2; Astra (OpenAI) experiment = 1; Astra (OpenAI, other family); Fable timeline = 1; Astra (same seat) = 1; Astra/Inspector (OpenAI, other family) = 1; Carbon (Google) control test = 1; Carbon (Google) runtime probe = 1; Carbon (Google, other family) = 1; Carbon FPS agent (Google); Code = 1; Code (Anthropic) / Inspector-designed A/B = 1; Code (Anthropic); Inspector (OpenAI) = 1; Code (Anthropic, other family) = 1; Code (same seat) reporting = 1; Code/Inspector (Anthropic/OpenAI) = 1; Code/helper (Anthropic) = 1; Fable (Anthropic, other family) = 1; Fable (same seat) long run = 1; Fable (same seat) recording = 1; Gregory; Inspector (same family review) = 1; Gregory; Neon A/B (Google) = 1; Inspector/Code records (OpenAI/Anthropic) = 1; Neon (same seat) / compile = 1; Neon (same seat) visual check = 1; Sonnet helper (Anthropic, same family) = 1; audit (individual not recorded) = 1; files / Inspector (OpenAI) = 1; guard / Fable = 1; human beta tester = 1; regression test / Neon = 1; replay_check / Code = 1; replay_check / Code (Anthropic, other family) = 1 (sum 138)
+    Catcher, from the rows: SAME
+    Stage, as the file states: code = 79; review = 26; release = 16; test = 13; design = 4 (sum 138)
+    Stage, from the rows: SAME
+  Register B: header "ID | Date observed | Issue | Maker / family | Stage | Catcher | Cost | Severity / status | Source"; 210 rows (B-0001..B-0210).
+    Maker, as the file states: not recorded (original author) = 210 (sum 210)
+    Maker, from the rows: SAME
+    Catcher, as the file states: Carbon-led discovery (Google; individual not recorded) = 173; not recorded (Astra-era ledger) = 31; Code localization / test (Anthropic) = 3; Astra (OpenAI) headless motion check = 1; builder reproduction (individual not recorded) = 1; independent runtime recheck (individual not recorded) = 1 (sum 210)
+    Catcher, from the rows: SAME
+    Stage, as the file states: code = 207; test = 3 (sum 210)
+    Stage, from the rows: SAME
+    Severity, as the file states: HIGH = 94; CRITICAL = 76; MEDIUM = 37; LOW = 3 (sum 210)
+    Severity, from the rows: SAME
+    Status, as the file states: merged (not marked verified) = 161; open = 22; verified = 21; unclear = 5; reopened/fixing = 1 (sum 210)
+    Status, from the rows: SAME
+
+CODE ERROR LEDGER (CSV, 1,505 rows: git fix, regression and revert commits):
+  Counts from the CSV rows (labels exactly as in the CSV; 'maker' = introducer_seat, 'catcher' = fixer_seat, 'stage' = stage):
+    class: fix = 1457; regression = 44; revert = 4
+    trace: blame = 1267; not traceable = 235; named (reverted commit) = 3
+    BY CATCHER (fixer_seat), all rows: Code (Claude Opus 5.5) = 439; Neon = 368; unattributed (no trailer, no branch, no name) = 361; Code helper (Claude Sonnet 5.5) = 230; Code-launched branch, no trailer = 69; Code (Claude Fable 5.2) = 29; Code (Claude, model not named) = 6; Code helper (Claude Sonnet) = 2; Astra = 1
+    BY MAKER (introducer_seat), traced rows: Code (Claude Opus 5.5) = 719; Code helper (Claude Sonnet 5.5) = 314; Neon = 94; unattributed (no trailer, no branch, no name) = 63; Code-launched branch, no trailer = 36; Code (Claude Fable 5.2) = 22; Astra = 18; Code (Claude, model not named) = 4; not traceable 235
+    same seat made and fixed (traced rows, introducer_seat == fixer_seat): 419 of 1270
+    REGRESSIONS (44) makers: Code (Claude Opus 5.5) = 19; not traceable = 9; Neon = 5; unattributed (no trailer, no branch, no name) = 5; Code helper (Claude Sonnet 5.5) = 4; Code-launched branch, no trailer = 2 · fixers: Code (Claude Opus 5.5) = 16; unattributed (no trailer, no branch, no name) = 15; Code helper (Claude Sonnet 5.5) = 6; Neon = 4; Code-launched branch, no trailer = 2; Code (Claude Fable 5.2) = 1
+    REVERTS (4) makers: Code (Claude Opus 5.5) = 3; Neon = 1 · fixers: unattributed (no trailer, no branch, no name) = 3; Neon = 1
+    BY STAGE (fix / regression / revert): pre-0.1 283/3/1; 0.1.0 1/0/0; 0.1.1 1/1/0; 0.1.3 2/0/0; 0.1.5 11/0/0; 0.1.6 7/0/0; 0.1.7 3/0/0; 0.1.8 14/0/0; 0.1.9 1/0/0; 0.2.0 5/0/0; 0.2.1 1/0/0; 0.2.1b 3/2/0; 0.2.3 33/0/0; 0.3 16/0/1; 0.4 65/3/0; 0.5 3/0/0; 0.5.1 103/2/0; 0.6.1 5/0/0; 0.6.2 5/0/0; 0.6.3 2/0/0; 0.6.31 60/5/0; 0.6.4 10/1/0; 0.6.5 500/10/2; 0.7 272/9/0; 0.8 40/4/0; 0.8.31 1/0/0; 0.8.4 5/3/0; 0.9 2/1/0; 0.9.1 3/0/0
+
+ARGON REPORT (31 rows, E01-E31):
+    rows E01..E31: 31 rows.
+    Maker field, from the rows (as written): Code (Claude) = 10; Fable 5.2 (Claude) = 7; Argon (Gemini) = 4; Neon (Gemini) = 4; Carbon (Gemini) = 3; Code builder (Claude) = 1; Code helper (Claude) = 1; GPT reviewer (GPT) = 1
+    Catcher category (last parenthesis of the Catcher field), from the rows: another family = 18; same seat = 8; same family = 3; Gregory = 1; test = 1
+    Stage, from the rows: review = 11; code = 9; test = 7; design = 2; release = 2
+  As the file states them, verbatim:
+    | COUNTS (31 ledger rows):
+    | By maker (seat / model family):
+    | - Claude family total: 19 (Code: 10 [E01, E02, E06, E07, E08, E11, E12, E25, E28, E31]; Fable 5.2: 7 [E13-E19]; Code helpers/builders: 2 [E22, E26])
+    | - Gemini family total: 11 (Argon: 4 [E03, E04, E05, E10]; Carbon: 3 [E20, E21, E23]; Neon: 4 [E24, E27, E29, E30])
+    | - GPT family total: 1 (GPT 90m reviewer: 1 [E09]; note: Weapons Inspector also logged 1 minor self-correction on video=tex+buf wording in §1.18, not counted as a defect above)
+    | (Sum = 19 + 11 + 1 = 31.)
+    | By catcher (primary category in table):
+    | - Another model family: 18 (E02, E03, E04, E05, E08, E09, E10, E15, E16*, E17, E20, E21, E23, E24, E25, E27, E28, E30)
+    |   (*Note: E16 was caught partly by same seat then extended by another family; E19 was caught by helper + Astra + self-audit and is counted under same seat below.)
+    | - Same seat: 8 (E06, E07, E12, E13, E14, E19*, E29, E31)
+    | - Same model family (different seat/helper): 3 (E11, E22, E26)
+    | - Automated test: 1 (E01)
+    | - Gregory (human): 1 (E18)
+    | (Sum = 18 + 8 + 3 + 1 + 1 = 31.)
+    | By stage:
+    | - design: 2 (E05, E18)
+    | - code: 9 (E01, E02, E08, E11, E12, E25, E26, E27, E28)
+    | - review: 11 (E03, E04, E09, E10, E14, E15, E16, E17, E19, E20, E21)
+    | - test: 7 (E06, E07, E13, E22, E23, E24, E29)
+    | - release: 2 (E30, E31)
+    | (Sum = 2 + 9 + 11 + 7 + 2 = 31.)
+  Stated stage lists against the rows' Stage field: every listed ID matches its row
+  Stated catcher lists against the rows' last parenthesis: every listed ID matches
+  Stated maker lists against the rows' Maker field: every listed ID's Maker field begins with its group name; IDs covered by the lists plus the GPT row E09: 31 of 31
+
+Cross-check (CODE_REPORT_113, primary reading): 3 incident groups appear in more than one of the three reports, none in all three.

@@ -1,0 +1,51 @@
+PHYSICS ERROR LEDGER: HEADLINE COUNTS (computed from METHODOLOGY_PHYSICS_LEDGER_r1.csv, 535 rows; the per-row file stays private)
+Scope: the Multiverse v2 record, 2026-10-31 to 2026-12-03 (design era and Round 1). One row per incident as its source records it.
+
+Rows: 535
+Stage: design 461; post-round1 35; round1 32; not recorded 7
+Maker's family recorded as not recorded: 17. Detector recorded as not recorded: 22.
+
+MAKER FAMILY x DETECTOR FAMILY (one count per row; mixed cells grouped as 'joint or multi-family')
+  Anthropic              -> Anthropic              136
+  Google                 -> Anthropic              109
+  Anthropic              -> OpenAI                 71
+  Anthropic              -> Google                 58
+  Google                 -> OpenAI                 33
+  Anthropic              -> human                  26
+  Google                 -> Google                 17
+  Anthropic              -> not recorded           16
+  OpenAI                 -> Anthropic              15
+  not recorded           -> Anthropic              7
+  OpenAI                 -> OpenAI                 6
+  OpenAI                 -> human                  5
+  Anthropic              -> joint or multi-family  4
+  joint or multi-family  -> Anthropic              4
+  not recorded           -> Google                 4
+  joint or multi-family  -> OpenAI                 3
+  not recorded           -> OpenAI                 3
+  Anthropic              -> automated check        2
+  Google                 -> not recorded           2
+  OpenAI                 -> not recorded           2
+  not recorded           -> not recorded           2
+  xAI                    -> Anthropic              2
+  Google                 -> human                  1
+  Google                 -> joint or multi-family  1
+  OpenAI                 -> Google                 1
+  OpenAI                 -> joint or multi-family  1
+  human                  -> human                  1
+  joint or multi-family  -> Google                 1
+  joint or multi-family  -> human                  1
+  not recorded           -> automated check        1
+
+FAMILY RULES
+  Rule A (maker's family stated, at least one detector of another family): 295
+  Same family only (maker's family stated, every detector of that family; includes a seat catching itself): 159
+  Neither rule: 81, by category (precedence: maker not recorded, then joint cell, then detector type):
+    detector = the author (human): 33
+    detector not recorded: 20
+    maker's family not recorded: 17
+    joint or multi-family cell: 9
+    detector = automated check: 2
+
+Not in these rows: findings of review rounds on drafts (counted one line per round in the private notes) and the rulebook's own
+error ledger (R13, a parallel record of the design era, published with the v2 release).

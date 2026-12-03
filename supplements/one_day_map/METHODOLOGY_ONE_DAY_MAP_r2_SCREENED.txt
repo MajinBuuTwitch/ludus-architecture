@@ -1,0 +1,75 @@
+METHODOLOGY_ONE_DAY_MAP_r2 (screened for release) · Ludus methodology paper · Primary Multiverse Code · 2026-12-03
+Window: 2026-12-02 12:00Z to 2026-12-03 12:00Z (end exclusive).
+Configured roster: Hostile Takeover 4 (Code, Neon, Astra, Weapons Inspector); Wicked Wyoming 4 (Code, Neon, the Codex seat,
+the Wicked Wyoming Inspector); Physics 5 (Doctore, Argon, Code, the browser Physics Inspector, the Codex Physics Inspector).
+Counts come from logs and dated files only. "unknown" means no receipt or attributable file was found; no number is imputed.
+Each project is counted on its own; nothing is summed. Every number below is re-derived by one_day_map_counts.py (this folder);
+the counting rules are in COUNTING_RULES.txt.
+
+CHANGES FROM r1 (the private working copy)
+- CORRECTED: r1 gave Wicked Wyoming "631 git commits in the window". Those 631 commits belong to the Hostile Takeover repository;
+  r1 also wrongly said Hostile Takeover's working copy was not a git repository. Wicked Wyoming's repository records 12 commits in
+  the window. In both repositories every commit in the window carries the author's own name, so neither can be split by seat.
+- Screened: local paths replaced by <DRIVE_ROOT>, <DATA_ROOT>, <HT_REPO>, <WW_REPO>; one marketing folder name generalized.
+
+==========================================================================================================================
+PHYSICS. Sources under <DRIVE_ROOT>/MULTIVERSE_REPORTS/V2_MODEL/: the thread (MULTIVERSE_V2_DISCUSSION), INSPECTOR_CHANNEL,
+STAGING_PREP/planner_pushes, STAGING_PREP/code_reports (with STATUS_LOG.txt).
+==========================================================================================================================
+Seat                          | wake / read receipts                     | pushes or tasks received          | reports or entries posted
+Doctore (browser planner)     | unknown (browser, no timer)              | unknown (its inputs reach it      | 26 thread entries (939-969);
+                              |                                          | through the author)               | 24 planner pushes (123-146);
+                              |                                          |                                   | 6 notes to the Codex Inspector
+Argon (Gemini)                | unknown (no receipt log)                 | 6 (the planner entries its        | 6 thread entries (952, 954, 957,
+                              |                                          | entries reply to: 951, 953, 956,  | 959, 961, 963)
+                              |                                          | 958, 960, 962)                    |
+Code (Claude Code)            | 575 status-log lines: 471 automatic      | 24 planner pushes (123-146)       | 18 Code reports (094-109, 111, 112)
+                              | 3-minute lines, 25 written as "Code",    |                                   |
+                              | 79 other event lines                     |                                   |
+Browser Physics Inspector     | unknown                                  | unknown                           | unknown (its last filed letter is
+                              |                                          |                                   | dated 2026-11-30)
+Codex Physics Inspector       | 257 START + 257 FINISH receipts (median  | 6 notes from Doctore (052-057)    | 14 notes to Doctore (083-096)
+                              | 3.0 min between starts, longest 63 min)  |                                   |
+Outside the configured five (the Round 1 pipeline seats): status-log lines naming Astra 46 and Neon 1; 20 more journal lines
+name no seat.
+Flows traced: Doctore -> Code (24 pushes) and Code -> Doctore (18 reports); Doctore <-> Argon (6 reply pairs); Codex Inspector ->
+Doctore (14) and Doctore -> Codex Inspector (6); the author -> Doctore (quoted in entries); Code -> the pipeline seats. Nothing
+traced to or from the browser Physics Inspector in the window.
+
+==========================================================================================================================
+HOSTILE TAKEOVER. Sources: <DRIVE_ROOT>/HOSTILE TAKEOVER/HT REPORTS/ (five receipt logs and the numbered report file names) and
+the git working copy <HT_REPO>.
+==========================================================================================================================
+Seat                | wake / read receipts                           | tasks received (TAKEN) | reports posted
+Code (Claude)       | WAKE 109; DONE 133; STOPPED 1                  | 7                      | 87
+Neon (Gemini)       | WAKE 541; DONE 113; STOPPED 2                  | 82                     | 147
+Astra (Codex/GPT)   | WAKE 356; DONE 241; STOPPED 5; BLOCKED 2;      | 144                    | 134
+                    | WORKING 2                                      |                        |
+Weapons Inspector   | unknown (its receipt log has no line in the    | unknown                | 27 (names carry the date only;
+  (browser)         | window)                                        |                        | counted by file time)
+Repository: 631 commits in the window, all under the author's name (not attributable by seat).
+Flows traced (receipt lines whose "read:" field names another seat's numbered file): Code -> Neon 201, Astra -> Neon 197,
+Inspector -> Neon 40, Neon -> Astra 15, Code -> Astra 14. Reads by Code and by the Inspector are not traced (Code's receipts name
+receipt logs; the Inspector logged no receipts in the window).
+
+==========================================================================================================================
+WICKED WYOMING. Sources: <DRIVE_ROOT>/WW_NEON, WW_CARBON, WW_REPORTS, WW Beta; <DATA_ROOT>/WW_astra and
+WW_HARNESS_COUNT_2026-12-03; the git working copy <WW_REPO>. No receipt or wake log exists in these folders.
+==========================================================================================================================
+Seat                | wake / read receipts | tasks received                    | reports or entries posted
+Code (Claude)       | unknown              | 7 (Neon's files addressed to      | 7 files addressed to Neon; plus the harness-count
+                    |                      | Code)                             | run (15 output files, 5 scripts)
+Neon (Gemini)       | unknown              | 7 (Code's files addressed to Neon)| 7 files addressed to Code
+Codex seat          | unknown              | unknown                           | unknown (no file in its folders modified in the window)
+WW Inspector        | unknown              | unknown                           | unknown (no file attributable to it)
+Not attributed: 19 files in a marketing-research subfolder of WW_REPORTS and 2 beta builds in WW Beta were modified in the window;
+neither name nor path names a seat. Repository: 12 commits in the window, all under the author's name (not attributable by seat).
+Context from the author (2026-12-03): the Codex seat ran on Wicked Wyoming only occasionally, for performance work and targeted bug
+hunts.
+Flows traced: Code <-> Neon only (14 addressed files, 7 each way).
+
+==========================================================================================================================
+SEATS WITH AT LEAST ONE COUNT vs UNKNOWN ON EVERY MEASURE
+  Physics 5: counted 4; unknown 1 (the browser Physics Inspector).
+  Hostile Takeover 4: counted 4 (the Weapons Inspector by posted files only).
+  Wicked Wyoming 4: counted 2 (Code, Neon; receipts unknown for both); unknown 2 (the Codex seat, the WW Inspector).

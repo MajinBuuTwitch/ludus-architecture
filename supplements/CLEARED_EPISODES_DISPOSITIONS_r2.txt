@@ -1,0 +1,53 @@
+CLEARED-WORK EPISODES: DISPOSITION SUMMARY r2 (ids, dispositions and families only; no quotes)
+Replaces CLEARED_EPISODES_DISPOSITIONS.txt (r1) for release; r1 stays in staging unchanged.
+Scope: these 34 candidates only (32 named in planning entry 991 N9, plus P6 and P7 added from the physics record). Not a rate.
+
+TWO COUNTS, BOTH STATED:
+- Code's file (METHODOLOGY_CLEARED_EPISODES_r2) confirms 10: 10 confirmed, 14 unknown, 10 not episodes.
+- The paper counts 8 as qualifying. On review (INSPECTOR_TO_DOCTORE_105) two of Code's ten fall outside the paper's rule:
+    P4: outside the paper's qualifying set (the clearance was an assertion inside an instruction that itself ordered the check)
+    P7: outside the paper's qualifying set (a change of requirement after the work was reported done)
+  The paper's totals: 8 qualify, 14 unknown, 12 outside (the 10 not episodes, plus P4 and P7).
+
+Families are those recorded for the maker and the catching seat. 'Catcher vs maker' is given for Code's confirmed episodes.
+
+id    | project          | Code's file                              | paper              | clearance type         | maker family               | catcher family               | catcher vs maker
+P1    | Physics          | CONFIRMED                                | QUALIFIES          | MAKER                  | Google                     | Anthropic                    | different
+P2    | Physics          | CONFIRMED                                | QUALIFIES          | MAKER                  | Anthropic                  | Google                       | different
+P3    | Physics          | NOT AN EPISODE (no clearance)            | OUTSIDE            | -                      | Anthropic                  | Google                       | -
+P4    | Physics          | CONFIRMED                                | OUTSIDE (see note) | MAKER                  | Anthropic                  | Anthropic                    | same
+P5    | Physics          | NOT AN EPISODE (no clearance)            | OUTSIDE            | -                      | Google                     | Anthropic                    | -
+P6    | Physics          | CONFIRMED                                | QUALIFIES          | MAKER                  | Google                     | Anthropic                    | different
+P7    | Physics          | CONFIRMED                                | OUTSIDE (see note) | MAKER                  | Anthropic                  | human                        | human
+E011  | Hostile Takeover | CONFIRMED                                | QUALIFIES          | MAKER                  | Google                     | Anthropic                    | different
+E012  | Hostile Takeover | UNKNOWN                                  | UNKNOWN            | MAKER                  | Google                     | Anthropic                    | -
+E013  | Hostile Takeover | UNKNOWN                                  | UNKNOWN            | MAKER                  | Google                     | Anthropic                    | -
+E020  | Hostile Takeover | UNKNOWN                                  | UNKNOWN            | MAKER                  | Google                     | OpenAI; Anthropic            | -
+E022  | Hostile Takeover | UNKNOWN                                  | UNKNOWN            | MAKER                  | not recorded in the ledger | OpenAI                       | -
+E037  | Hostile Takeover | NOT AN EPISODE (the catch was the error) | OUTSIDE            | -                      | Anthropic                  | Anthropic                    | -
+E046  | Hostile Takeover | UNKNOWN                                  | UNKNOWN            | not located            | Google                     | OpenAI                       | -
+E049  | Hostile Takeover | NOT AN EPISODE (no clearance)            | OUTSIDE            | -                      | Anthropic                  | automated check              | -
+E055  | Hostile Takeover | UNKNOWN                                  | UNKNOWN            | not located            | Google                     | OpenAI; Google               | -
+E062  | Hostile Takeover | UNKNOWN                                  | UNKNOWN            | MAKER                  | Google                     | OpenAI                       | -
+A008  | Wicked Wyoming   | UNKNOWN                                  | UNKNOWN            | source not located     | Google                     | Anthropic; OpenAI            | -
+A009  | Wicked Wyoming   | UNKNOWN                                  | UNKNOWN            | source not located     | Google                     | Anthropic; OpenAI            | -
+A010  | Wicked Wyoming   | UNKNOWN                                  | UNKNOWN            | source not located     | Google                     | OpenAI                       | -
+A011  | Wicked Wyoming   | UNKNOWN                                  | UNKNOWN            | source not located     | Google                     | OpenAI                       | -
+A012  | Wicked Wyoming   | UNKNOWN                                  | UNKNOWN            | source not located     | Google                     | OpenAI                       | -
+A020  | Wicked Wyoming   | NOT AN EPISODE (no clearance)            | OUTSIDE            | -                      | Anthropic                  | OpenAI                       | -
+A022  | Wicked Wyoming   | NOT AN EPISODE (no clearance)            | OUTSIDE            | -                      | Anthropic                  | OpenAI                       | -
+A028  | Wicked Wyoming   | NOT AN EPISODE (no clearance)            | OUTSIDE            | -                      | Anthropic                  | Anthropic                    | -
+A038  | Wicked Wyoming   | CONFIRMED                                | QUALIFIES          | MAKER                  | Anthropic                  | Anthropic (same seat)        | same
+A077  | Wicked Wyoming   | UNKNOWN                                  | UNKNOWN            | MAKER; AUTOMATED CHECK | Google                     | Anthropic / automated check  | -
+A109  | Wicked Wyoming   | UNKNOWN                                  | UNKNOWN            | source not located     | Google                     | not recorded                 | -
+E13   | Wicked Wyoming   | CONFIRMED                                | QUALIFIES          | MAKER                  | Anthropic                  | Anthropic (same seat)        | same
+E14   | Wicked Wyoming   | NOT AN EPISODE (no clearance)            | OUTSIDE            | -                      | Anthropic                  | Anthropic                    | -
+E15   | Wicked Wyoming   | NOT AN EPISODE (no clearance)            | OUTSIDE            | -                      | Anthropic                  | OpenAI                       | -
+E16   | Wicked Wyoming   | NOT AN EPISODE (no clearance)            | OUTSIDE            | -                      | Anthropic                  | Anthropic; OpenAI            | -
+E29   | Wicked Wyoming   | CONFIRMED                                | QUALIFIES          | MAKER                  | Google                     | Anthropic                    | different
+E30   | Wicked Wyoming   | CONFIRMED                                | QUALIFIES          | MAKER                  | Google                     | Anthropic                    | different
+
+Notes: P4 and P7: P4 confirmed in Code's file; P7 confirmed in Code's file.
+Totals, Code's file: UNKNOWN 14; CONFIRMED 10; NOT AN EPISODE 10.
+Totals, the paper: UNKNOWN 14; OUTSIDE 12; QUALIFIES 8.
+Qualifying (paper) by project: Wicked Wyoming 4; Physics 3; Hostile Takeover 1. Qualifying, catcher vs maker: different 6; same 2.

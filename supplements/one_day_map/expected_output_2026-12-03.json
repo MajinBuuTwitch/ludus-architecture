@@ -1,0 +1,105 @@
+{
+ "physics_thread_entries": {
+  "PLANNER": 26,
+  "ARGON": 6
+ },
+ "physics_argon_replies_to": [
+  [
+   "952_ARGON_2026-12-03_0633.txt",
+   "Replying to: 951_PLANNER_2026-12-03_0615.txt"
+  ],
+  [
+   "954_ARGON_2026-12-03_0658.txt",
+   "Replying to: 953_PLANNER_2026-12-03_0700.txt"
+  ],
+  [
+   "957_ARGON_2026-12-03_0750.txt",
+   "Replying to: 956_PLANNER_2026-12-03_0735.txt"
+  ],
+  [
+   "959_ARGON_2026-12-03_0755.txt",
+   "Replying to: 958_PLANNER_2026-12-03_0750.txt"
+  ],
+  [
+   "961_ARGON_2026-12-03_0830.txt",
+   "Replying to: 960_PLANNER_2026-12-03_0825.txt"
+  ],
+  [
+   "963_ARGON_2026-12-03_0916.txt",
+   "Replying to: 962_PLANNER_2026-12-03_0910.txt"
+  ]
+ ],
+ "physics_planner_pushes_by_mtime": 24,
+ "physics_code_reports_by_mtime": 18,
+ "physics_status_log_lines": {
+  "automatic 3-minute line": 471,
+  "other event line": 79,
+  "Code": 25
+ },
+ "physics_status_log_total": 575,
+ "physics_codex_inspector_receipts": {
+  "START": 257,
+  "FINISH": 257
+ },
+ "physics_codex_inspector_start_gap_min": {
+  "median": 3.0,
+  "max": 63.03333333333333
+ },
+ "physics_DOCTORE_TO_INSPECTOR": 6,
+ "physics_INSPECTOR_TO_DOCTORE": 14,
+ "ht_receipts_by_status": {
+  "RECEIPTS_CODE.txt": {
+   "DONE": 133,
+   "WAKE": 109,
+   "TAKEN": 7,
+   "STOPPED": 1
+  },
+  "RECEIPTS_NEON.txt": {
+   "WAKE": 541,
+   "DONE": 113,
+   "TAKEN": 82,
+   "STOPPED": 2
+  },
+  "NEON_RECEIPTS.txt": {},
+  "RECEIPTS_ASTRA.txt": {
+   "TAKEN": 144,
+   "DONE": 241,
+   "WAKE": 356,
+   "STOPPED": 5,
+   "BLOCKED": 2,
+   "WORKING": 2
+  },
+  "RECEIPTS_INSPECTOR.txt": {}
+ },
+ "ht_read_flows": {
+  "CODE->NEON": 201,
+  "ASTRA->NEON": 197,
+  "INSPECTOR->NEON": 40,
+  "NEON->ASTRA": 15,
+  "CODE->ASTRA": 14
+ },
+ "ht_posted_by_name_time": {
+  "CODE": 87,
+  "NEON": 147,
+  "ASTRA": 134
+ },
+ "ht_posted_no_time_in_name_by_mtime": {
+  "INSPECTOR": 27
+ },
+ "ww_handoff_files": {
+  "CODE -> NEON": 7,
+  "NEON -> CODE": 7
+ },
+ "ww_files_modified_in_window: WW_CARBON": 0,
+ "ww_files_modified_in_window: WW_astra": 0,
+ "ww_files_modified_in_window: WW_REPORTS": 19,
+ "ww_files_modified_in_window: WW Beta": 2,
+ "ww_files_modified_in_window: WW_HARNESS_COUNT out": 15,
+ "ww_files_modified_in_window: WW_HARNESS_COUNT scripts": 5,
+ "ht_git_commits_by_author": {
+  "Gregory": 631
+ },
+ "ww_git_commits_by_author": {
+  "Gregory": 12
+ }
+}
