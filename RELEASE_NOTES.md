@@ -1,3 +1,40 @@
+# Release notes · The Ludus Architecture · version 3.0 · 6 December 2026
+
+## What version 3.0 is
+
+Version 3.0 adds Part IV, "When a research agent withdraws", a case study of the Argon mathematics seat (displayed as Gemini 4
+Neon, Extra High) withdrawing from an exploratory physics campaign on 6 December 2026, and of the recovery of its unfiled work.
+A new edition cover and abstract lead into the complete version 2.0, whose 83 pages are carried over unchanged, and Part IV
+follows. Versions 1.0 and 2.0 stay published under the tags `v1.0` and `v2.0` and are not edited.
+
+## Sources and build
+
+- `paper/LUDUS_ARCHITECTURE.pdf` (SHA-256 f04c55b387ebe42a04a38f46279fb82e8b98badd9982561114c5cd3e518313d7): 98 pages, US Letter, fonts embedded. Pages
+  2 to 84 are the version 2.0 PDF (SHA-256 5931ace53b996738d5dc6cb885c29c8384aff534c973b6c9c36bc651f579a0d9) page for page; `paper/v3.0_source/assemble.py`
+  checks each of those pages against it. Part IV was printed from HTML with headless Chromium, as version 2.0 was. One PDF is used
+  for this repository, Zenodo and arXiv.
+- `paper/LUDUS_ARCHITECTURE.md` is the full text of version 3.0 (the version 2.0 text with the new abstract, edition guide and
+  Part IV).
+- `paper/v3.0_source/` is the source distribution of this edition, unpacked byte for byte from The_Ludus_Architecture_v3.0_source.zip
+  (SHA-256 99eef8d519fddf7312f49f27b82f430890d9d4f226f6d992661553fb8b029452), with its own `SHA256SUMS.txt`.
+- `LANISTA_PROMPT.md`, `LANISTA_PROMPT_ADDENDUM_A.md`, everything under `supplements/` and `paper/figures/`, and the fingerprint
+  lists other than `RELEASE_MANIFEST.sha256` are unchanged from version 2.0.
+
+## Review record
+
+Part IV was drafted and integrated by Astra (GPT-6.2, in Codex) from case materials gathered in parallel by Astra, the browser
+Weapons Inspector (GPT-6.2) and the planner (Claude Opus 5.5). The planner and the Inspector reviewed the drafts; the planner's
+notes on the timestamps, the filing script's guards, the disposition of the recovered draft, the operator's activity before the
+withdrawal and the wording of one outside source were applied before release. The operator initiated the in-conversation model
+changes the case reports and approved the three quoted excerpts.
+
+## What stays private
+
+The case evidence: activity excerpts, read receipts, conversation exhibits, the recovered Round 25 verification and filing
+scripts and the unfiled draft. The author holds them and may release reviewed parts later.
+
+---
+
 # Release notes · The Ludus Architecture · version 2.0 · 4 December 2026
 
 ## What version 2.0 is
