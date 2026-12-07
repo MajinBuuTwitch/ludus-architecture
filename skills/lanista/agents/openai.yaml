@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lanista — Start a Ludus"
+  short_description: "Set up a human-directed multi-model project"
+  default_prompt: "Use $lanista to set up an Everyday or Science Ludus and stop at the READY handoff."
