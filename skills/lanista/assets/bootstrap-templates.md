@@ -53,6 +53,19 @@ and who handles restart. Keep one operative instruction per target; log reversal
 and ask the worker to confirm its stopping point. Do not reuse thread numbers.
 At restart, read the booklet, governing instructions and allowed artifacts before replay.
 
+CADENCE (cost control)
+A seat files its report when it finishes a task, writes FINISH, and stops. It wakes only on
+the timer the director sets for it (or an event trigger); no seat polls, runs a watcher or
+adds a timer of its own. On a wake it checks only what is new since its last receipt.
+Seat | timer interval (director sets, e.g. 5 / 15 / 30 min) | event trigger, if any
+
+PAUSE AND STAND DOWN
+One seat: told to turn off its timer and stand down; confirms FINISH STOOD_DOWN.
+After a task: the router sends the stand-down push only after that seat's FINISH report.
+Whole project: one PAUSE entry to all seats, mode SAVE AND STAND BY (checkpoint, report,
+timer stays on, no new work) or STAND DOWN (checkpoint, report, timer off). A RESUME entry
+names the PAUSE it ends. The director turns off any timer a seat cannot turn off itself.
+
 EVIDENCE AND REVIEW
 Cite artifacts and distinguish observation, report and inference. Re-read primary
 records after context loss. Check material absence with a scoped search, not memory.
@@ -86,6 +99,10 @@ YOU MAY NOT OPEN OR CHANGE:
 YOUR OUTBOUND STREAM / RECEIPT FILE / REVIEW ROUTING:
 WHAT COUNTS AS DONE OR BLOCKED:
 HOW WORK ARRIVES (actual or proposed; triggers not activated by bootstrap):
+YOUR TIMER INTERVAL (set by the director; never poll or add your own timer):
+WHEN YOU FINISH A TASK: file your report, write FINISH, stop until your next wake.
+TO STAND DOWN OR PAUSE: follow the PAUSE entry's mode; turn off your timer if told to
+stand down, and confirm in your receipt. If you cannot turn it off, say so.
 ON RESTART: re-read sources, check the last operative instruction and allowed outputs,
 then log whether to resume, route a finished result, or report blocked. Do not replay
 just because the prior receipt is missing. Check all material absence claims in scope.
@@ -128,6 +145,21 @@ ACTUAL ACCESS ENFORCEMENT AND UNVERIFIED BOUNDARIES:
 NO REAL WORK, EXTERNAL HANDOFF OR AUTOMATION STARTED:
 NEXT FREE THREAD NUMBER:
 NEXT DIRECTOR DECISION:
+```
+
+## PAUSE and RESUME entries
+
+Posted by the router, or by any seat the director asks, as numbered thread entries addressed to all seats.
+
+```text
+PAUSE · <number> · <SEAT> · <UTC time> · on the director's instruction: "<director's words>"
+MODE: SAVE AND STAND BY | STAND DOWN
+EVERY SEAT: finish or checkpoint the current step; file a report saying where you stopped and how to
+resume; SAVE AND STAND BY keeps your timer on and takes no new work; STAND DOWN turns your timer off.
+CONFIRM: in your own report and receipt. Seats confirmed so far: <list>. Not yet: <list>.
+
+RESUME · <number> · <SEAT> · <UTC time> · ends PAUSE <number>
+The director turns stood-down timers back on. Each seat starts from its own pause report.
 ```
 
 When planning a synthesis later, the source contract lists the director's exact objective, designated collections, current and superseded sources, read scope, omissions, inaccessible files and excluded or sealed items without opening them. A release review checks it against the actual candidate. When planning a review later, put the supplied files, exposures, independent recipient order, three separate review questions, pass criteria and review budget in the request. These are workflow templates, not reports of review or evidence.

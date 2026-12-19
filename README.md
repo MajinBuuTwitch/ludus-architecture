@@ -31,8 +31,11 @@ The abstract of version 2.0 opens the preserved edition inside the paper.
   and its full text `paper/LUDUS_ARCHITECTURE.md`; Figure 1 and the script that draws it in `paper/figures/`.
 - `paper/v3.0_source/`: the build sources of version 3.0 (Part IV in Markdown and HTML, the print components, the assembly
   script that checks the 83 version 2.0 pages byte for byte, and its own `SHA256SUMS.txt`). See `paper/v3.0_source/BUILD.md`.
-- `LANISTA_PROMPT.md`: the Lanista Prompt, a written specification from which another AI can set up the same structure. Unchanged
-  from version 1.0.
+- `LANISTA_PROMPT.md`: the Lanista Prompt, a written specification from which another AI can set up the same structure. Version
+  1.1 (19 December 2026) adds the report-and-timer cadence and the pause and stand-down procedure to its Section 6; version 1.0
+  is kept at tags v1.0 to v3.0.
+- `skills/lanista/`: the Lanista Prompt packaged as an agent skill that sets up a Ludus and stops at READY (it bundles the prompt
+  and Addendum A).
 - `LANISTA_PROMPT_ADDENDUM_A.md`: nine further clauses (A1 to A9) from the paper's Supplement, written to be appended to the prompt.
   Not tested.
 - `supplements/`: screened counts behind Section 5 (physics ledger counts, the Hostile Takeover cross-tab totals, the Wicked

@@ -1,7 +1,11 @@
 # THE LANISTA PROMPT
 ### Set up a Ludus: a human-directed, multi-model workflow that runs on plain files
-Version 1.0 · companion to "The Ludus Architecture: An Auditable Workflow for Human-Directed Multi-Model Work"
+Version 1.1 · companion to "The Ludus Architecture: An Auditable Workflow for Human-Directed Multi-Model Work"
 (Gregory Mandarano, 2026)
+
+Version 1.1 (19 December 2026) adds two rules to Section 6, "Report on finish, check on a timer" and "Pausing and
+standing down", with matching lines in Sections 14 and 15. Everything else is version 1.0 unchanged; version 1.0 itself
+is kept in the repository at tags v1.0 to v3.0.
 
 ---
 
@@ -175,6 +179,37 @@ before doing its own eligible work.
 to discover work that arrived unseen. A wake that finds eligible work continues it within the seat's authority, not
 only logging that it saw it; for an Inspector, eligible work includes review.
 
+**[NEW] Report on finish, check on a timer; never poll.** Every read of a shared folder or chat costs money, and a seat
+that keeps checking for new files in a loop runs up that cost whether or not anything has changed. So:
+- When a seat finishes a task, it files its report in the coordination area (its `REPORTS/<SEAT>/` stream or outbound
+  stream), writes its FINISH receipt, and stops. It does not stay awake watching for the next instruction.
+- The director sets a timer for each seat, in that seat's own app, at a fixed interval: for example **5 minutes** for
+  the router and for any seat others are waiting on, **15 minutes** for builders on active work, **30 minutes** for
+  reviewers and slow work. The booklet records each seat's interval; only the director changes it.
+- On each wake the seat checks only what is new since its last receipt: pushes and thread entries addressed to it, and
+  reports it is waiting for. If something is eligible, it does the work and reports. If nothing is, it logs `FINISH
+  nothing eligible` and waits for its next wake. A seat never starts a polling loop, watcher or extra timer of its own.
+- Event triggers (above) are still preferred where a tool has them; the timer is the floor, not a reason to poll.
+
+**[NEW] Pausing and standing down.** A seat or a whole project is paused by stopping its wakes, never by deleting
+anything. A seat with no timer and no new instructions does no further work, so turning its timer off spools it down.
+1. **One seat now:** the director, or the router in a push, tells the seat to turn off its timer and stand down. The
+   seat confirms in its receipt (`FINISH STOOD_DOWN`). If the seat cannot turn off its own timer, the director turns it
+   off in the app.
+2. **One seat after a task:** the director tells the router "after <SEAT> finishes <task>, tell it to turn off its timer
+   and stand down." The router sends that push after the seat's FINISH report, not before (one operative instruction per
+   target, Section 5).
+3. **The whole project:** the director tells the router, or any seat that can write to the thread, to post one entry
+   addressed to all seats, `PAUSE`, which names one of two modes:
+   - **SAVE AND STAND BY:** each seat finishes or checkpoints its current step, files a report saying where it stopped
+     and how to resume, keeps its timer on, and takes no new work until a `RESUME` entry.
+   - **STAND DOWN:** each seat checkpoints and reports the same way, then turns off its timer.
+   Each seat confirms in its own report and receipt; the router lists who has confirmed and who has not, and the
+   director turns off in the app any timer a seat could not turn off itself.
+4. **Resume:** the director or the router posts a `RESUME` entry naming the `PAUSE` entry it ends, and the director turns
+   the stood-down seats' timers back on. Each seat starts from its own pause report.
+Only the director can guarantee that a timer is off, in the app itself; a written instruction cannot (Section 14).
+
 **[USED] Task states** for execution seats (they ran in both games); **[NEW] this exact syntax**: `TAKEN <task> <base commit>` → `BUILD_READY <final commit> <tests run and
 their output>` → `MERGED` | `RETURN_FOR_FIX <reason>` | `BLOCKED <reason>`.
 
@@ -335,6 +370,7 @@ D001,2026-01-05,"include all columns | exclude password","exclude password","Exp
 ## 14. WHAT NEEDS A HUMAN OR A CONNECTOR
 
 - Creating accounts, buying subscriptions, setting timers or triggers in each app, and any login (the director).
+- Turning a seat's timer off or back on when the seat cannot do it itself (the director; Section 6).
 - Relaying a message to a seat that cannot read the coordination area (the director, or a connector if one exists).
 - Emptying `_TRASH/`, approving releases, and spending money (the director).
 - Anything the director has marked off-limits.
@@ -351,8 +387,9 @@ or a guard script, and say which.
    plain statement of which separations are enforced by tools and which are instructions only.
 3. Write `SEAT_LIST.txt` from inputs 3 and 6.
 4. Create an empty receipt file per seat, and the two ledgers with their header rows.
-5. Write `BOOKLETS/BOOKLET_<SEAT>.txt` for each seat: its role, what it may read and write, how it wakes, which numbered
-   stream it writes and how it numbers it, and what it reports.
+5. Write `BOOKLETS/BOOKLET_<SEAT>.txt` for each seat: its role, what it may read and write, how it wakes (its timer
+   interval as the director sets it, and any event trigger), which numbered stream it writes and how it numbers it, what
+   it reports, and how it stands down (Section 6). The bootstrap does not turn on any timer; the director does.
 6. Post `THREAD/0001_<you>_<date>_<time>_READY.txt` listing everything created and the next free thread number, and ask
    the director to confirm before work starts.
 
