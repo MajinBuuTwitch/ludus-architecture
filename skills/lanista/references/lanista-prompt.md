@@ -182,7 +182,10 @@ only logging that it saw it; for an Inspector, eligible work includes review.
 **[NEW] Report on finish, check on a timer; never poll.** Every read of a shared folder or chat costs money, and a seat
 that keeps checking for new files in a loop runs up that cost whether or not anything has changed. So:
 - When a seat finishes a task, it files its report in the coordination area (its `REPORTS/<SEAT>/` stream or outbound
-  stream), writes its FINISH receipt, and stops. It does not stay awake watching for the next instruction.
+  stream), writes its FINISH receipt, and then checks once for new work: pushes, thread entries and reports addressed
+  to it that arrived while it worked. Filing a report is also a check. If it finds eligible work, it takes it on (a new
+  START in its receipt). If not, it stops; from then on its timer is what makes it check again. It does not stay awake
+  watching for the next instruction.
 - The director sets a timer for each seat, in that seat's own app, at a fixed interval: for example **5 minutes** for
   the router and for any seat others are waiting on, **15 minutes** for builders on active work, **30 minutes** for
   reviewers and slow work. The booklet records each seat's interval; only the director changes it.

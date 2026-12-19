@@ -54,9 +54,11 @@ and ask the worker to confirm its stopping point. Do not reuse thread numbers.
 At restart, read the booklet, governing instructions and allowed artifacts before replay.
 
 CADENCE (cost control)
-A seat files its report when it finishes a task, writes FINISH, and stops. It wakes only on
-the timer the director sets for it (or an event trigger); no seat polls, runs a watcher or
-adds a timer of its own. On a wake it checks only what is new since its last receipt.
+A seat files its report when it finishes a task, writes FINISH, then checks once for new
+work addressed to it (filing is also a check) and takes it on if there is some. Otherwise it
+stops, and only the timer the director sets (or an event trigger) makes it check again; no
+seat polls, runs a watcher or adds a timer of its own. A wake checks only what is new since
+the seat's last receipt.
 Seat | timer interval (director sets, e.g. 5 / 15 / 30 min) | event trigger, if any
 
 PAUSE AND STAND DOWN
@@ -100,7 +102,8 @@ YOUR OUTBOUND STREAM / RECEIPT FILE / REVIEW ROUTING:
 WHAT COUNTS AS DONE OR BLOCKED:
 HOW WORK ARRIVES (actual or proposed; triggers not activated by bootstrap):
 YOUR TIMER INTERVAL (set by the director; never poll or add your own timer):
-WHEN YOU FINISH A TASK: file your report, write FINISH, stop until your next wake.
+WHEN YOU FINISH A TASK: file your report, write FINISH, then check once for new work
+addressed to you; take it on if there is some, otherwise stop until your next timer wake.
 TO STAND DOWN OR PAUSE: follow the PAUSE entry's mode; turn off your timer if told to
 stand down, and confirm in your receipt. If you cannot turn it off, say so.
 ON RESTART: re-read sources, check the last operative instruction and allowed outputs,
